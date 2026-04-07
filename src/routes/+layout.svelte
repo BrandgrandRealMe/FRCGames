@@ -7,6 +7,14 @@
 </script>
 
 <svelte:head>
+	<meta
+		name="description"
+		content="FRCGames: The ultimate hub for FRC strategy and deduction games. Play BluePrint, CrossCheck, and more!"
+	/>
+	<meta property="og:site_name" content="FRCGames" />
+	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary_large_image" />
+
 	<link rel="icon" href="/favicons/FRCGames.svg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link

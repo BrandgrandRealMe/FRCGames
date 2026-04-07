@@ -138,18 +138,36 @@
 </script>
 
 <svelte:head>
-    <title>CrossCheck - The FRC Matrix Game</title>
+    <title>CrossCheck - Daily FRC Matrix Puzzle</title>
     <meta
         name="description"
-        content="Test your FRC knowledge with CrossCheck! Fill the 3x3 grid by finding teams that match the intersecting criteria."
+        content="Fill the grid with FRC teams that match the criteria. A challenging daily matrix game for FIRST Robotics Competition fans."
     />
+
     <meta property="og:title" content="CrossCheck - FRC Matrix Game" />
     <meta
         property="og:description"
         content="Can you fill the matrix? Challenge your FRC team knowledge in this daily grid game."
     />
+    <meta property="og:image" content="/og/crosscheck-og.png" />
+    <meta name="twitter:image" content="/og/crosscheck-og.png" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            "name": "CrossCheck",
+            "description": "A daily matrix game for the FIRST Robotics Competition community.",
+            "genre": "Strategy",
+            "gamePlatform": "Web Browser",
+            "author": {
+                "@type": "Organization",
+                "name": "FRCGames"
+            }
+        }
+    </script>
 </svelte:head>
 
 <main>

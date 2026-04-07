@@ -9,8 +9,40 @@
 </script>
 
 <svelte:head>
-    <title>FRCGames</title>
+    <title>FRCGames - The Ultimate FRC Strategy & Deduction Hub</title>
+    <meta
+        name="description"
+        content="Discover premium FRC strategy games. Challenge your knowledge with BluePrint and CrossCheck. Built for the FIRST Robotics Competition community."
+    />
+
+    <meta
+        property="og:title"
+        content="FRCGames - The Ultimate FRC Strategy Hub"
+    />
+    <meta
+        property="og:description"
+        content="Challenge your FRC knowledge with our collection of deductive reasoning and strategy games."
+    />
+    <meta property="og:image" content="/og/home-og.png" />
+    <meta name="twitter:image" content="/og/home-og.png" />
+
     <link rel="icon" href="/favicons/FRCGames.svg" />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "FRCGames Hub",
+            "description": "A collection of deductive reasoning games for the FIRST Robotics Competition community.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            }
+        }
+    </script>
 </svelte:head>
 
 <main>

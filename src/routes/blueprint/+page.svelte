@@ -104,8 +104,36 @@
 </script>
 
 <svelte:head>
-    <title>BluePrint - FRC Team Deduction Game</title>
+    <title>BluePrint - Daily FRC Team Deduction Game</title>
+    <meta
+        name="description"
+        content="Can you identify the mystery team? Use technical data to solve the daily FRC BluePrint. A Wordle-inspired game for FIRST Robotics Competition."
+    />
+
+    <meta property="og:title" content="BluePrint - FRC Team Deduction Game" />
+    <meta
+        property="og:description"
+        content="Use your FRC knowledge to solve the daily mystery team puzzle."
+    />
+    <meta property="og:image" content="/og/blueprint-og.png" />
+    <meta name="twitter:image" content="/og/blueprint-og.png" />
+
     <link rel="icon" href="/favicons/blueprint.svg" />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            "name": "BluePrint",
+            "description": "A daily deductive reasoning game for the FIRST Robotics Competition.",
+            "genre": "Puzzle",
+            "gamePlatform": "Web Browser",
+            "author": {
+                "@type": "Organization",
+                "name": "FRCGames"
+            }
+        }
+    </script>
 </svelte:head>
 
 <main>
