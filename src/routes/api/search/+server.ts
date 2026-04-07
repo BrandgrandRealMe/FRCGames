@@ -12,19 +12,11 @@ export async function GET({ url }) {
     const now = Date.now();
     if (cachedTeams.length === 0 || now - lastFetch > REFRESH_INTERVAL) {
         try {
-            // Fetch first 4 pages of teams (2000 teams) for a broad search
-            // In production, you'd fetch all 20+ pages once or use a DB.
-            const pages = await Promise.all([
-                tbaRequest('/teams/0'),
-                tbaRequest('/teams/1'),
-                tbaRequest('/teams/2'),
-                tbaRequest('/teams/3')
-            ]);
-            cachedTeams = pages.flat();
+            const { getAllTeams } = await import('$lib/server/tba');
+            cachedTeams = await getAllTeams();
             lastFetch = now;
         } catch (e) {
             console.error('Error pre-fetching teams:', e);
-            // Fallback to empty or limited results if TBA is down
         }
     }
 

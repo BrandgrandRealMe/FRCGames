@@ -1,4 +1,4 @@
-import { getTeam, getTeamDistricts, isWorldChamp, tbaRequest } from './tba';
+import { getTeam, getTeamDistricts, isWorldChamp, tbaRequest, getAllActiveTeams } from './tba';
 import seedrandom from 'seedrandom';
 
 export interface TeamData {
@@ -29,8 +29,8 @@ export async function getDailyMysteryTeam(): Promise<TeamData> {
     const today = new Date().toISOString().split('T')[0];
     const rng = seedrandom(today);
 
-    // Fetch all teams from 2024 to pick a mystery team from (active teams)
-    const activeTeams = await tbaRequest('/teams/2024/0'); // First page of 2024 teams (500 teams)
+    // Fetch all active teams for the year to pick a mystery team from
+    const activeTeams = await getAllActiveTeams(2024);
 
     const teamIndex = Math.floor(rng() * activeTeams.length);
     const selectedTeam = activeTeams[teamIndex];

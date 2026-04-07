@@ -149,10 +149,6 @@
                 <button class="share-btn" onclick={shareResults}>
                     {shareMessage || "Share Results"}
                 </button>
-                <button
-                    class="reset-btn"
-                    onclick={() => window.location.reload()}>Play Again</button
-                >
             </div>
         </div>
     {/if}

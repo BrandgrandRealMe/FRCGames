@@ -21,6 +21,15 @@ export const games: Game[] = [
         status: 'active'
     },
     {
+        id: 'crosscheck',
+        title: 'CrossCheck',
+        description: 'Complete the 3x3 FRC matrix by finding teams that match both criteria.',
+        href: '/crosscheck',
+        icon: 'LayoutGrid',
+        color: '#22c55e',
+        status: 'active'
+    },
+    {
         id: 'scoutle',
         title: '???',
         description: '???',

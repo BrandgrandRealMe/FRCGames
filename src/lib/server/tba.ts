@@ -4,7 +4,7 @@ const BASE_URL = 'https://www.thebluealliance.com/api/v3';
 
 // Simple in-memory cache
 const cache = new Map<string, { data: any, timestamp: number }>();
-const CACHE_TTL = 1000 * 60 * 60; // 1 hour
+const CACHE_TTL = 1000 * 60 * 60 * 24; // 24 hours
 
 export async function tbaRequest(endpoint: string) {
     const now = Date.now();
@@ -44,7 +44,37 @@ export async function getTeamDistricts(teamNumber: number) {
 export async function isWorldChamp(teamNumber: number): Promise<boolean> {
     const awards = await getTeamAwards(teamNumber);
     return awards.some((award: any) =>
-        (award.award_type === 0 || award.award_type === 69) && // Winner or Chairman's/Impact
-        (award.event_key.includes('cmpttx') || award.event_key.includes('cmpmo') || award.event_key.includes('cmp')) // Championship events
+        (award.award_type === 0 || award.award_type === 1 || award.award_type === 69) && // Impact, Winner, or Chairman's
+        (award.event_key.match(/cmptx$|cmpmo$|cmp$/)) // Einstein/Championship finals
     );
+}
+export async function getDistrictTeams(districtKey: string, year: number = 2024) {
+    return tbaRequest(`/district/${year}${districtKey}/teams`);
+}
+
+export async function getEventAwards(eventKey: string) {
+    return tbaRequest(`/event/${eventKey}/awards`);
+}
+export async function getAllActiveTeams(year: number = 2024) {
+    let allTeams: any[] = [];
+    for (let page = 0; page < 25; page++) {
+        const teams = await tbaRequest(`/teams/${year}/${page}`);
+        if (!teams || teams.length === 0) break;
+        allTeams = allTeams.concat(teams);
+    }
+    return allTeams;
+}
+
+export async function getAllTeams() {
+    let allTeams: any[] = [];
+    for (let page = 0; page < 25; page++) {
+        const teams = await tbaRequest(`/teams/${page}`);
+        if (!teams || teams.length === 0) break;
+        allTeams = allTeams.concat(teams);
+    }
+    return allTeams;
+}
+
+export async function getYearEvents(year: number = 2024) {
+    return tbaRequest(`/events/${year}`);
 }
