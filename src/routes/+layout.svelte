@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Nav from "$lib/components/Nav.svelte";
+	import Footer from "$lib/components/Footer.svelte";
 	import "../lib/app.css";
 
 	let { children } = $props();
@@ -19,9 +20,15 @@
 	/>
 </svelte:head>
 
-<Nav />
+<div class="app-container">
+	<Nav />
 
-{@render children()}
+	<div class="content">
+		{@render children()}
+	</div>
+
+	<Footer />
+</div>
 
 <style>
 	:global(body) {
@@ -29,6 +36,15 @@
 		background: #0f172a;
 		color: white;
 		font-family: "Outfit", sans-serif;
+	}
+
+	.app-container {
+		display: flex;
+		flex-direction: column;
 		min-height: 100vh;
+	}
+
+	.content {
+		flex: 1;
 	}
 </style>
