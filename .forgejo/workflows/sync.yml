@@ -1,0 +1,21 @@
+name: Manual Pull from GitHub
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs every hour
+  workflow_dispatch: # Allows you to click a button to sync
+
+jobs:
+  sync-github:
+    runs-on: docker # or your specific runner label
+    steps:
+      - name: Checkout Forgejo Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull from GitHub
+        run: |
+          git remote add github https://github.com/BrandgrandRealMe/FRCGames.git
+          git fetch github
+          git merge github/main --ff-only
+          git push origin main
